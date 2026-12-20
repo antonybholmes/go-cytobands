@@ -7,11 +7,11 @@ replace github.com/antonybholmes/go-dna => ../go-dna
 replace github.com/antonybholmes/go-sys => ../go-sys
 
 require (
-	github.com/antonybholmes/go-dna v0.0.0-20261208161913-035d92538bc2
+	github.com/antonybholmes/go-dna v0.0.0-20261212183948-786d288b798f
 	github.com/antonybholmes/go-sys v0.0.0-20261215155314-0527c1a9ff07
 	github.com/antonybholmes/go-web v0.0.0-20251215211100-5555b69aa3c0
 	github.com/gin-gonic/gin v1.11.0
-	github.com/mattn/go-sqlite3 v1.14.54
+	github.com/mattn/go-sqlite3 v1.14.55
 	github.com/rs/zerolog v1.35.1
 )
 
