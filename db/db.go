@@ -74,9 +74,7 @@ func Cytobands(assembly string, chr string) ([]cytobands.Cytoband, error) {
 
 	for rows.Next() {
 		//err := geneRows.Scan(&id, &level, &chr, &start, &end, &strand, &geneSymbol, &geneId, &transcriptId, &exonId)
-		err := rows.Scan(&id, &chr, &start, &end, &name, &giemsaStain)
-
-		if err != nil {
+		if err := rows.Scan(&id, &chr, &start, &end, &name, &giemsaStain); err != nil {
 			return ret, err //fmt.Errorf("there was an error with the database query")
 		}
 
@@ -87,6 +85,10 @@ func Cytobands(assembly string, chr string) ([]cytobands.Cytoband, error) {
 		}
 
 		ret = append(ret, cytobands.Cytoband{Location: location, Name: name, GiemsaStain: giemsaStain})
+	}
+
+	if err := rows.Err(); err != nil {
+		return ret, err
 	}
 
 	return ret, nil
