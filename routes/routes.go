@@ -10,9 +10,5 @@ func CytobandsRoute(c *gin.Context) {
 
 	cytobands, _ := db.Cytobands(c.Param("assembly"), c.Param("chr"))
 
-	// if err != nil {
-	// 	return web.ErrorReq(err)
-	// }
-
 	web.MakeDataResp(c, "", cytobands)
 }
