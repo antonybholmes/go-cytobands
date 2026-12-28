@@ -7,7 +7,6 @@ import (
 )
 
 func CytobandsRoute(c *gin.Context) {
-
 	cytobands, _ := db.Cytobands(c.Param("assembly"), c.Param("chr"))
 
 	web.MakeDataResp(c, "", cytobands)

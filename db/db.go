@@ -48,7 +48,6 @@ func Cytobands(assembly string, chr string) ([]cytobands.Cytoband, error) {
 	}
 
 	db, err := sql.Open(db.Sqlite3DB, filepath.Join(instance.dir, assembly+".db"+db.SqliteReadOnlySuffix))
-
 	if err != nil {
 		return ret, err //fmt.Errorf("there was an error with the database query")
 	}
@@ -56,17 +55,13 @@ func Cytobands(assembly string, chr string) ([]cytobands.Cytoband, error) {
 	defer db.Close()
 
 	rows, err := db.Query(ChrSql, sql.Named("chr", chr))
-
 	if err != nil {
 		return ret, err //fmt.Errorf("there was an error with the database query")
 	}
 
 	defer rows.Close()
 
-	//var currentExon *GenomicSearchFeature
-
 	var id int
-
 	var start int
 	var end int
 	var name string
@@ -79,7 +74,6 @@ func Cytobands(assembly string, chr string) ([]cytobands.Cytoband, error) {
 		}
 
 		location, err := dna.NewLocation(chr, start, end)
-
 		if err != nil {
 			return ret, err
 		}
